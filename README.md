@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Ouvrir `/s/techniplasti` à l’adresse affichée par le serveur et appuyer sur **F** pour projeter. En mode plein écran, appuyer sur **P** pour ouvrir les notes et le chronomètre sur l’écran de l’équipe. Les flèches servent à naviguer. Sur la diapositive 6, trois appuis sur **→** déroulent le circuit d’achat avant le passage à la suite.
+Ouvrir `/s/techniplasti` à l’adresse affichée par le serveur et appuyer sur **F** pour projeter. En mode plein écran, appuyer sur **P** pour ouvrir les notes et le chronomètre sur l’écran de l’équipe. Les flèches servent à naviguer. Sur la diapositive 4, trois appuis sur **→** révèlent la preuve associée à chaque risque ; sur la diapositive 6, trois appuis déroulent le circuit d’achat avant le passage à la suite. Les autres diapositives s’animent seules à l’arrivée.
 
 La [préparation de l’équipe](preparation.md) contient la fiche-guide, la répartition des interventions, les objections et le détail du chiffrage.
 

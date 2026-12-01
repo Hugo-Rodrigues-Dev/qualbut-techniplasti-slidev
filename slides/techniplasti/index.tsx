@@ -5,9 +5,10 @@ import {
   type SlideTransition,
   Step,
   Steps,
+  useIsActivePage,
   useSlidePageNumber,
 } from '@open-slide/core';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import workshop from './assets/atelier.webp';
 import './assets/deck.css';
 
@@ -23,16 +24,92 @@ export const meta: SlideMeta = {
   createdAt: '2026-12-01T13:23:49.941Z',
 };
 
+// Une seule famille de transitions : la page sortante reste en place,
+// la page entrante apparaît par-dessus avec un léger mouvement.
+const EASE_OUT = 'cubic-bezier(0, 0, 0.2, 1)';
+const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
+const HOLD: Keyframe[] = [{ opacity: 1 }, { opacity: 1 }];
+
+// RISE : transition par défaut.
 export const transition: SlideTransition = {
-  duration: 230,
+  duration: 260,
+  exit: { duration: 260, easing: EASE_IN, keyframes: HOLD },
   enter: {
-    easing: 'cubic-bezier(0, 0, 0.2, 1)',
+    duration: 260,
+    easing: EASE_OUT,
     keyframes: [
       { opacity: 0, transform: 'translateY(6px)' },
       { opacity: 1, transform: 'translateY(0)' },
     ],
   },
 };
+
+// SETTLE : couverture.
+const settle: SlideTransition = {
+  duration: 280,
+  exit: { duration: 280, easing: EASE_IN, keyframes: HOLD },
+  enter: {
+    duration: 280,
+    easing: EASE_OUT,
+    keyframes: [
+      { opacity: 0, transform: 'translateY(12px)', filter: 'blur(4px)' },
+      { opacity: 1, transform: 'translateY(0)', filter: 'blur(0)' },
+    ],
+  },
+};
+
+// BLOOM : passage aux diapositives sombres (avantages, conclusion).
+const bloom: SlideTransition = {
+  duration: 260,
+  exit: { duration: 260, easing: EASE_IN, keyframes: HOLD },
+  enter: {
+    duration: 260,
+    easing: EASE_OUT,
+    keyframes: [
+      { opacity: 0, transform: 'scale(0.97)' },
+      { opacity: 1, transform: 'scale(1)' },
+    ],
+  },
+};
+
+// Les animations d'entrée ne jouent que sur la page projetée :
+// miniatures, vue d'ensemble, vue présentateur et export restent figés.
+const reducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function useCountUp(target: number, delay: number, duration: number) {
+  const animate = useIsActivePage() && !reducedMotion();
+  const [value, setValue] = useState(animate ? 0 : target);
+  useEffect(() => {
+    if (!animate) {
+      setValue(target);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now() + delay;
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      setValue(target * (1 - (1 - t) ** 3));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [animate, target, delay, duration]);
+  return value;
+}
+
+const grouped = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+
+function Count({ to, suffix = '', delay = 0, duration = 1200, format = grouped.format }: {
+  to: number;
+  suffix?: string;
+  delay?: number;
+  duration?: number;
+  format?: (value: number) => string;
+}) {
+  const value = useCountUp(to, delay, duration);
+  return <>{format(Math.round(value))}{suffix}</>;
+}
 
 const chapters = [
   'Contexte et enjeux',
@@ -43,16 +120,19 @@ const chapters = [
   'Qui sommes-nous ?',
 ];
 
-function Frame({ chapter, title, children, tone = 'paper', label }: {
+function Frame({ chapter, title, children, tone = 'paper', label, opens = false }: {
   chapter: number;
   title: string;
   children: ReactNode;
   tone?: 'paper' | 'dark';
   label?: string;
+  /** Première diapositive du chapitre : le segment de progression se remplit. */
+  opens?: boolean;
 }) {
   const { current, total } = useSlidePageNumber();
+  const live = useIsActivePage();
   return (
-    <main className={`qb-slide qb-${tone}`}>
+    <main className={`qb-slide qb-${tone}${live ? ' qb-live' : ''}`}>
       <header className="qb-header">
         <p className="qb-label">{label ?? chapters[chapter - 1]}</p>
         <span className="qb-brand">QUALBUT</span>
@@ -61,7 +141,9 @@ function Frame({ chapter, title, children, tone = 'paper', label }: {
       <div className="qb-content">{children}</div>
       <footer className="qb-footer" aria-label={`Chapitre ${chapter} sur 6. Diapositive ${current} sur ${total}.`}>
         <div className="qb-progress" aria-hidden="true">
-          {chapters.map((name, index) => <i key={name} data-active={index < chapter} />)}
+          {chapters.map((name, index) => (
+            <i key={name} data-active={index < chapter} data-current={opens && index === chapter - 1} />
+          ))}
         </div>
         <span>{String(current).padStart(2, '0')} / {total}</span>
       </footer>
@@ -74,8 +156,10 @@ function Arrow() {
 }
 
 const Cover: Page = () => (
-  <main className="qb-slide qb-dark qb-cover">
-    <img className="qb-cover-photo" src={workshop} alt="Atelier de plasturgie, illustration" />
+  <main className={`qb-slide qb-dark qb-cover${useIsActivePage() ? ' qb-live' : ''}`}>
+    <div className="qb-cover-photo">
+      <img src={workshop} alt="Atelier de plasturgie, illustration" />
+    </div>
     <div className="qb-cover-copy">
       <span className="qb-brand">QUALBUT</span>
       <div>
@@ -89,7 +173,7 @@ const Cover: Page = () => (
 );
 
 const Context: Page = () => (
-  <Frame chapter={1} title="Le nouveau produit change la donne">
+  <Frame chapter={1} opens title="Le nouveau produit change la donne">
     <div className="qb-change">
       <section><span className="qb-label">Aujourd’hui</span><strong>Le site<br />produit</strong></section>
       <div className="qb-bridge"><span>Changement d’ERP</span><Arrow /></div>
@@ -100,7 +184,7 @@ const Context: Page = () => (
 );
 
 const Expectations: Page = () => (
-  <Frame chapter={2} title="Ce que vos équipes veulent vérifier">
+  <Frame chapter={2} opens title="Ce que vos équipes veulent vérifier">
     <div className="qb-quadrants">
       <section><span className="qb-label">Opérations</span><strong>Suivre le nouveau produit</strong></section>
       <section><span className="qb-label">Équipe projet</span><strong>Couvrir le cahier des charges</strong></section>
@@ -110,18 +194,30 @@ const Expectations: Page = () => (
   </Frame>
 );
 
+// Le risque est affiché d'emblée ; chaque appui sur → révèle sa preuve.
+function CheckRow({ risk, proof }: { risk: string; proof: string }) {
+  return (
+    <div className="qb-check-row">
+      <Steps>
+        <strong>{risk}</strong>
+        <Step duration={320}><div className="qb-check-proof"><Arrow /><span>{proof}</span></div></Step>
+      </Steps>
+    </div>
+  );
+}
+
 const Analysis: Page = () => (
-  <Frame chapter={3} title="Trois risques, trois preuves">
+  <Frame chapter={3} opens title="Trois risques, trois preuves">
     <div className="qb-checks">
-      <div className="qb-check-row"><strong>Écarts de données</strong><Arrow /><span>Reprise à blanc</span></div>
-      <div className="qb-check-row"><strong>Arrêt des opérations</strong><Arrow /><span>Retour arrière testé</span></div>
-      <div className="qb-check-row"><strong>Dérive du budget</strong><Arrow /><span>Écarts chiffrés</span></div>
+      <CheckRow risk="Écarts de données" proof="Reprise à blanc" />
+      <CheckRow risk="Arrêt des opérations" proof="Retour arrière testé" />
+      <CheckRow risk="Dérive du budget" proof="Écarts chiffrés" />
     </div>
   </Frame>
 );
 
 const Product: Page = () => (
-  <Frame chapter={4} title="Les métiers reliés au même ERP">
+  <Frame chapter={4} opens title="Les métiers reliés au même ERP">
     <div className="qb-hub">
       <div className="qb-hub-column"><span>Ventes</span><span>Achats</span><span>Finance</span></div>
       <div className="qb-hub-core"><span className="qb-label">Socle intégré</span><strong>ERP Qualbut</strong></div>
@@ -138,9 +234,9 @@ const Purchase: Page = () => (
         <span className="qb-label">Atelier</span>
         <strong>Il manque de la matière</strong>
       </div>
-      <Step><div className="qb-purchase-node qb-purchase-approve"><span className="qb-label">Achats</span><strong>Budget validé</strong></div></Step>
-      <Step><div className="qb-purchase-node qb-purchase-order"><span className="qb-label">Achats</span><strong>Commande envoyée</strong></div></Step>
-      <Step><div className="qb-purchase-node qb-purchase-stock"><span className="qb-label">Magasin</span><strong>Stock mis à jour</strong></div></Step>
+      <Step duration={320}><div className="qb-purchase-node qb-purchase-approve"><span className="qb-label">Achats</span><strong>Budget validé</strong></div></Step>
+      <Step duration={320}><div className="qb-purchase-node qb-purchase-order"><span className="qb-label">Achats</span><strong>Commande envoyée</strong></div></Step>
+      <Step duration={320}><div className="qb-purchase-node qb-purchase-stock"><span className="qb-label">Magasin</span><strong>Stock mis à jour</strong></div></Step>
     </Steps>
     <div className="qb-purchase-track" aria-hidden="true" />
     <p className="qb-caption">Exemple de circuit à valider avec vos équipes.</p>
@@ -187,8 +283,8 @@ const Budget: Page = () => {
   return (
     <Frame chapter={4} title="L’investissement à Oyonnax">
       <div className="qb-price">
-        <section><span className="qb-label">12 mois après installation</span><strong>{euros.format(firstYear)}</strong><span>HT, investissement inclus</span></section>
-        <section><span className="qb-label">36 mois après installation</span><strong>{euros.format(firstYear + 2 * investment.annualMaintenance)}</strong><span>HT, investissement inclus</span></section>
+        <section><span className="qb-label">12 mois après installation</span><strong><Count to={firstYear} format={euros.format} delay={200} /></strong><span>HT, investissement inclus</span></section>
+        <section><span className="qb-label">36 mois après installation</span><strong><Count to={firstYear + 2 * investment.annualMaintenance} format={euros.format} delay={340} /></strong><span>HT, investissement inclus</span></section>
       </div>
       <figure className="qb-budget">
         <figcaption>Investissement initial · {euros.format(initial)} HT</figcaption>
@@ -203,7 +299,7 @@ const Budget: Page = () => {
 };
 
 const Advantages: Page = () => (
-  <Frame chapter={5} title="Ce que vous pourrez tester avec Qualbut" tone="dark">
+  <Frame chapter={5} opens title="Ce que vous pourrez tester avec Qualbut" tone="dark">
     <div className="qb-advantages">
       <section><i aria-hidden="true" /><strong>Votre circuit d’achat</strong><span>Sur une demande réelle</span></section>
       <section><i aria-hidden="true" /><strong>Votre reprise de données</strong><span>Sur un jeu d’essai</span></section>
@@ -213,11 +309,11 @@ const Advantages: Page = () => (
 );
 
 const Credibility: Page = () => (
-  <Frame chapter={6} title="Qualbut, éditeur et intégrateur français">
+  <Frame chapter={6} opens title="Qualbut, éditeur et intégrateur français">
     <div className="qb-metrics">
-      <section><strong>30+</strong><span>ans d’activité</span></section>
-      <section><strong>500+</strong><span>sites installés</span></section>
-      <section><strong>50&nbsp;000</strong><span>utilisateurs</span></section>
+      <section><strong><Count to={30} suffix="+" delay={150} /></strong><span>ans d’activité</span></section>
+      <section><strong><Count to={500} suffix="+" delay={270} /></strong><span>sites installés</span></section>
+      <section><strong><Count to={50_000} delay={390} /></strong><span>utilisateurs</span></section>
     </div>
     <p className="qb-caption">Siège à Lyon et quatre agences en France.</p>
   </Frame>
@@ -226,12 +322,16 @@ const Credibility: Page = () => (
 const Close: Page = () => (
   <Frame chapter={6} label="Prochaine étape" title="Fixons l’atelier à Oyonnax" tone="dark">
     <div className="qb-close">
-      <div className="qb-duration"><strong>90</strong><span>minutes</span></div>
+      <div className="qb-duration"><strong><Count to={90} delay={150} duration={1000} /></strong><span>minutes</span></div>
       <div className="qb-close-topics"><span>Un cas métier à démontrer</span><span>Un jeu d’essai à reprendre</span><span>Un périmètre à chiffrer</span></div>
     </div>
     <p className="qb-caption">Pouvons-nous convenir d’une date et des référents à mobiliser&nbsp;?</p>
   </Frame>
 );
+
+Cover.transition = settle;
+Advantages.transition = bloom;
+Close.transition = bloom;
 
 export default [
   Cover, Context, Expectations, Analysis,
@@ -243,7 +343,7 @@ export const notes = [
   `0:00–0:30 · « À Oyonnax, le matin de la bascule, vos équipes doivent pouvoir lancer les ordres de fabrication et compter sur leurs stocks. Comment le vérifier avant de changer d’ERP ? » Donner son prénom et présenter brièvement les personnes qui prennent la parole. « Nous représentons Qualbut, éditeur et intégrateur d’ERP. »`,
   `0:30–1:15 · « Nous vous avons déjà montré le circuit d’achat. Aujourd’hui, nous voulons le replacer dans le projet d’Oyonnax. Le nouveau produit impose de faire évoluer l’outil de gestion pendant que le site continue de produire. Quel flux vous donne aujourd’hui le moins de marge de manœuvre ? » Reformuler en une phrase. Oyonnax peut ensuite servir de référence pour une éventuelle extension.`,
   `1:15–2:00 · Pour vos opérations, rejouons le flux de la commande à la production. Pour l’équipe projet, rapprochons les tests du cahier des charges. Pour la DSI, vérifions les données reprises. Pour les achats, comparons les offres au même périmètre. « Ces critères couvrent-ils votre décision ? »`,
-  `2:00–3:05 · Un stock mal repris peut déclencher ou retarder l’achat de matière. Nous proposons un rapprochement des stocks, commandes ouvertes et soldes. Répétons la mise en service et le scénario de retour arrière. Chaque demande hors périmètre est chiffrée avant arbitrage. Passer la parole pour illustrer l’offre.`,
+  `2:00–3:05 · Trois appuis sur → : chaque risque, puis sa preuve. Un stock mal repris peut déclencher ou retarder l’achat de matière. Nous proposons un rapprochement des stocks, commandes ouvertes et soldes. Répétons la mise en service et le scénario de retour arrière. Chaque demande hors périmètre est chiffrée avant arbitrage. Passer la parole pour illustrer l’offre.`,
   `3:05–4:00 · Le socle relie les six métiers. Le périmètre prévoit deux serveurs et un site. Les briques Oracle, UNIX, décisionnel et ordonnancement complètent l’offre. Qualbut pilote l’intégration et organise avec vos équipes les tests de bout en bout.`,
   `4:00–5:00 · Trois appuis sur →. Partir d’un besoin de matière en atelier. Révéler le contrôle budgétaire selon les règles de Techniplasti, puis la commande, puis le stock mis à jour à réception. « Quel seuil ou cas de dépassement voulez-vous tester ? »`,
   `5:00–5:50 · Demander à la DSI de choisir les données critiques et les seuils d’écart. Former les référents pendant le paramétrage. Les métiers et la DSI donnent le feu vert après la recette. Qualbut assiste le démarrage et prend en charge les trois premiers mois de maintenance après installation.`,

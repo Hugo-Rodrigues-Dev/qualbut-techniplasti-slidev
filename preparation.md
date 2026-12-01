@@ -10,7 +10,7 @@
 | 3:05–6:45 | 5 à 8 | Solution. Produit, scénario d’achat, migration et planning |
 | 6:45–10:00 | 9 à 12 | Offre. Investissement, différenciation, crédibilité et décision |
 
-Les notes Open Slide donnent une intention et un temps cible par diapositive. Trois appuis sur la flèche droite déroulent le circuit d’achat sur la diapositive 6. En cas d’interruption, conserver l’explication de la migration, le chiffrage et la demande de rendez-vous.
+Les notes Open Slide donnent une intention et un temps cible par diapositive. Trois appuis sur la flèche droite révèlent les preuves face aux risques sur la diapositive 4, puis trois autres déroulent le circuit d’achat sur la diapositive 6. En cas d’interruption, conserver l’explication de la migration, le chiffrage et la demande de rendez-vous.
 
 ## Fiche-guide de l’exposé
 
