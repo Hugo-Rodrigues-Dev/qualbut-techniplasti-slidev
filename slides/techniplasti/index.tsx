@@ -172,7 +172,6 @@ const Cover: Page = () => (
         <p className="qb-cover-lead">Produire dès le premier jour, et vous suivre partout en France.</p>
       </div>
     </div>
-    <span className="qb-image-caption">Illustration</span>
   </main>
 );
 
