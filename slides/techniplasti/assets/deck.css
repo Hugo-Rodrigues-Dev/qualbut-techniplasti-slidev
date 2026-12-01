@@ -90,6 +90,7 @@
 .qb-quadrants { display: grid; grid-template-columns: 1fr 1fr; gap: 35px 52px; }
 .qb-quadrants section { display: grid; align-content: center; gap: 15px; min-height: 180px; padding: 24px 36px; border-left: 6px solid var(--osd-accent, #00675a); background: var(--panel); }
 .qb-quadrants strong { font-size: 46px; }
+.qb-quadrants .qb-detail { font-size: 30px; color: var(--muted); }
 .qb-checks { border-top: 2px solid var(--line); }
 .qb-check-row { display: grid; grid-template-columns: 1fr 140px 1fr; align-items: center; min-height: 133px; border-bottom: 2px solid var(--line); }
 .qb-check-row :is(strong, span:last-child) { font-size: 46px; }
@@ -140,6 +141,7 @@
 .qb-timeline section:nth-child(3) i { opacity: .83; }
 .qb-timeline span { font-size: 30px; color: var(--muted); }
 
+.qb-price { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
 .qb-price section { display: grid; gap: 6px; border-top: 3px solid var(--osd-accent, #00675a); padding-top: 22px; }
 .qb-price strong { font-size: 105px; line-height: 1.03; }
 .qb-price section span:last-child { color: var(--muted); font-size: 28px; }
@@ -152,11 +154,23 @@
 .qb-budget li i { width: 16px; height: 16px; }
 .qb-budget + .qb-caption { margin-top: 23px; font-size: 27px; }
 
-.qb-advantages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-.qb-advantages section { display: grid; gap: 22px; padding-top: 39px; border-top: 2px solid var(--line); }
-.qb-advantages i { display: block; width: 43px; height: 23px; border-left: 6px solid var(--mint); border-bottom: 6px solid var(--mint); transform: rotate(-45deg); margin: 0 0 12px 5px; }
-.qb-advantages strong { font-size: 54px; line-height: 1.08; }
-.qb-advantages span { font-size: 30px; color: var(--muted); }
+.qb-unique { border-top: 2px solid var(--line); }
+.qb-unique-row { display: grid; grid-template-columns: 90px 660px 1fr; gap: 30px; align-items: baseline; padding: 24px 0; border-bottom: 2px solid var(--line); }
+.qb-unique-n { color: var(--mint); font-size: 26px; font-weight: 700; letter-spacing: .1em; }
+.qb-unique-row strong { font-size: 42px; line-height: 1.1; }
+.qb-unique-row span:last-child { font-size: 30px; color: var(--muted); }
+
+.qb-balance { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; }
+.qb-balance section { display: grid; align-content: start; gap: 26px; min-height: 420px; padding: 38px 44px; border: 2px solid var(--line); }
+.qb-balance .qb-accent-panel { background: var(--panel); border-color: var(--osd-accent, #00675a); }
+.qb-balance ul { display: grid; gap: 26px; padding: 0; list-style: none; }
+.qb-balance li { position: relative; padding-left: 40px; font-size: 36px; line-height: 1.25; }
+.qb-balance li::before { content: ''; position: absolute; left: 0; top: .5em; width: 18px; height: 4px; background: var(--muted); }
+.qb-balance .qb-accent-panel li::before { background: var(--osd-accent, #00675a); }
+
+.qb-facts { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 46px; margin-top: 70px; padding-top: 26px; border-top: 2px solid var(--line); }
+.qb-facts span { font-size: 28px; color: var(--muted); }
+.qb-facts b { display: block; margin-bottom: 6px; color: var(--osd-text, #102d33); font-size: 44px; letter-spacing: -.04em; }
 .qb-metrics { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 46px; }
 .qb-metrics section { display: grid; gap: 20px; border-top: 3px solid var(--line); padding-top: 29px; }
 .qb-metrics strong { color: var(--osd-accent, #00675a); font-size: 132px; line-height: 1; white-space: nowrap; }
@@ -188,7 +202,7 @@
 
 .qb-live :is(
   .qb-change > section, .qb-quadrants section, .qb-check-row, .qb-purchase-origin,
-  .qb-gate section, .qb-price section, .qb-advantages section, .qb-metrics section
+  .qb-gate section, .qb-price section, .qb-balance section, .qb-unique-row, .qb-metrics section
 ) { animation: qb-rise 700ms var(--ease) var(--d, 120ms) both; }
 .qb-live .qb-caption { animation: qb-fade 600ms ease-out var(--cap, 900ms) both; }
 .qb-price strong, .qb-metrics strong, .qb-duration strong { font-variant-numeric: tabular-nums; }
@@ -217,6 +231,7 @@
 /* 4 · Risques */
 .qb-check-row:nth-child(2) { --d: 220ms; }
 .qb-check-row:nth-child(3) { --d: 320ms; }
+.qb-check-row:nth-child(4) { --d: 420ms; }
 
 /* Révélations pas à pas : le contenu glisse en apparaissant. */
 .qb-slide [data-osd-step] > * { transition: transform 450ms var(--ease); }
@@ -281,14 +296,19 @@
 .qb-budget + .qb-caption { --cap: 1300ms; }
 
 /* 10 · Avantages */
-.qb-advantages section:nth-child(1) { --d: 150ms; }
-.qb-advantages section:nth-child(2) { --d: 300ms; }
-.qb-advantages section:nth-child(3) { --d: 450ms; }
-.qb-live .qb-advantages i { animation: qb-check 500ms var(--ease) calc(var(--d) + 300ms) both; }
+.qb-unique-row:nth-child(1) { --d: 120ms; }
+.qb-unique-row:nth-child(2) { --d: 220ms; }
+.qb-unique-row:nth-child(3) { --d: 320ms; }
+.qb-unique-row:nth-child(4) { --d: 420ms; }
+.qb-unique-row:nth-child(5) { --d: 520ms; }
 
 /* 11 · Crédibilité */
 .qb-metrics section:nth-child(2) { --d: 220ms; }
 .qb-metrics section:nth-child(3) { --d: 340ms; }
+.qb-live .qb-facts { animation: qb-fade 600ms ease-out 800ms both; }
+
+/* 1 · Risques / gains */
+.qb-balance section:nth-child(2) { --d: 300ms; }
 
 /* 12 · Conclusion */
 .qb-live .qb-duration { animation: qb-from-left 700ms var(--ease) 100ms both; }
