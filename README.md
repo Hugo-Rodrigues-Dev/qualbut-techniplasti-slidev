@@ -1,6 +1,6 @@
 # Qualbut pour Techniplasti
 
-Présentation commerciale du projet Amiral Ackbar, conçue pour un oral de 10 minutes. Le diaporama suit les six chapitres du cours d’ingénierie d’affaires et se termine par une demande de rendez-vous à Oyonnax.
+Présentation commerciale Open Slide pour Techniplasti, conçue pour un oral de 10 minutes. Le diaporama suit les six chapitres du cours d’ingénierie d’affaires et se termine par une demande de rendez-vous à Oyonnax.
 
 ## Présenter
 
@@ -11,10 +11,12 @@ npm ci
 npm run dev
 ```
 
-Ouvrir l’adresse affichée par Slidev. À deux écrans, utiliser `/presenter/1` pour voir les notes de prise de parole et le minutage. La fenêtre principale reste destinée au public. La [préparation équipe](preparation.md) contient la répartition des interventions, les objections et le détail du chiffrage.
+Ouvrir `/s/techniplasti` à l’adresse affichée par le serveur et appuyer sur **F** pour projeter. En mode plein écran, appuyer sur **P** pour ouvrir les notes et le chronomètre sur l’écran de l’équipe. Les flèches servent à naviguer. Sur la diapositive 6, trois appuis sur **→** déroulent le circuit d’achat avant le passage à la suite.
+
+La [préparation de l’équipe](preparation.md) contient la fiche-guide, la répartition des interventions, les objections et le détail du chiffrage.
 
 ```sh
 npm run build
 ```
 
-La compilation génère le site statique dans `dist/` et retire les notes orales. Le fichier `slides.md` est la source de la présentation. Le chiffrage de la diapositive 9 est une simulation provisoire à remplacer par les calculs validés par l’équipe.
+La compilation génère le site statique dans `dist/`. Le fichier [index.tsx](slides/techniplasti/index.tsx) contient la présentation et les notes orales. Le chiffrage de la diapositive 9 est une estimation à mettre à jour avec les calculs validés par l’équipe.

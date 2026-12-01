@@ -10,7 +10,16 @@
 | 3:05–6:45 | 5 à 8 | Solution. Produit, scénario d’achat, migration et planning |
 | 6:45–10:00 | 9 à 12 | Offre. Investissement, différenciation, crédibilité et décision |
 
-Les notes Slidev donnent une intention et un temps cible par diapositive. En cas d’interruption, conserver l’explication de la migration, le chiffrage et la demande de rendez-vous. Résumer le circuit d’achat en une phrase et renvoyer sa démonstration à l’atelier.
+Les notes Open Slide donnent une intention et un temps cible par diapositive. Trois appuis sur la flèche droite déroulent le circuit d’achat sur la diapositive 6. En cas d’interruption, conserver l’explication de la migration, le chiffrage et la demande de rendez-vous.
+
+## Fiche-guide de l’exposé
+
+- **Support et salle.** Préparer le navigateur, le projecteur et le mode présentateur. Confirmer l’horaire, la salle et le contact sur place avec votre groupe.
+- **Ouverture.** Demander comment vérifier que les équipes pourront produire le matin de la bascule. Présenter en une phrase les personnes qui prennent la parole et le rôle de Qualbut.
+- **Historique.** Rappeler la démonstration du circuit d’achat. Reformuler l’enjeu du nouveau produit à Oyonnax et demander quel flux mérite la priorité.
+- **Offre.** Faire confirmer les attentes, puis les relier aux contrôles proposés. Rejouer le circuit d’achat et la reprise sur un cas métier. Présenter le délai indicatif, l’investissement et les références.
+- **Trace à laisser.** Un récapitulatif de l’offre et l’ordre du jour de l’atelier. Y noter les critères à tester, les personnes pressenties et la date convenue.
+- **Dernière question.** « Sur quelle date pouvons-nous nous engager pour l’atelier à Oyonnax, et avec quels référents ? »
 
 ## Quatre interlocuteurs à engager
 
@@ -55,7 +64,7 @@ Avec des tarifs déjà établis pour 150 utilisateurs, le scénario alternatif d
 
 ## Dossier de référence
 
-- **Trame de l’oral**. CPE, *Ingénierie d’affaires*, module 4, p. 2–9, photo de la trame du professeur (123335165) et fiche annotée de présentation de l’offre (125202443).
+- **Trame de l’oral**. CPE, *Ingénierie d’affaires*, module 4, p. 2–9, photo de la trame du professeur (123335165), fiche annotée de présentation de l’offre (125202443) et *Fiche-guide de présentation à un groupe* (132526984).
 - **Qualification, différenciation et alignement**. Modules 1, p. 12–13 et 24–33, module 2, p. 9–15, module 3, p. 3–11, plus fiches annotées de revue d’opportunité.
 - **Cas Techniplasti**. Fiches Clients (130253457 et 130303108), fiche Qualbut (130037795 et 130043660), fiches SAP, Microsoft Dynamics et Sage (135952769 et 140000074).
 - **Budget**. *Chiffrage du projet* (125337536) et *Maintenance / Garantie* (125332783).
