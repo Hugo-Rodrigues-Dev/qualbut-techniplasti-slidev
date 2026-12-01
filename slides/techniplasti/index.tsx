@@ -184,12 +184,12 @@ const Context: Page = () => (
 );
 
 const Expectations: Page = () => (
-  <Frame chapter={2} opens title="Ce que vos équipes veulent vérifier">
+  <Frame chapter={2} opens title="Ce que Qualbut propose pour Oyonnax">
     <div className="qb-quadrants">
-      <section><span className="qb-label">Opérations</span><strong>Suivre le nouveau produit</strong></section>
-      <section><span className="qb-label">Équipe projet</span><strong>Couvrir le cahier des charges</strong></section>
-      <section><span className="qb-label">DSI</span><strong>Reprendre les données</strong></section>
-      <section><span className="qb-label">Achats</span><strong>Maîtriser le coût complet</strong></section>
+      <section><span className="qb-label">Production</span><strong>Préparer le lancement du nouveau produit</strong></section>
+      <section><span className="qb-label">Périmètre</span><strong>Valider la couverture du cahier des charges</strong></section>
+      <section><span className="qb-label">Données</span><strong>Tester la reprise avant la bascule</strong></section>
+      <section><span className="qb-label">Budget</span><strong>Chiffrer la première année</strong></section>
     </div>
   </Frame>
 );
@@ -284,7 +284,6 @@ const Budget: Page = () => {
     <Frame chapter={4} title="L’investissement à Oyonnax">
       <div className="qb-price">
         <section><span className="qb-label">12 mois après installation</span><strong><Count to={firstYear} format={euros.format} delay={200} /></strong><span>HT, investissement inclus</span></section>
-        <section><span className="qb-label">36 mois après installation</span><strong><Count to={firstYear + 2 * investment.annualMaintenance} format={euros.format} delay={340} /></strong><span>HT, investissement inclus</span></section>
       </div>
       <figure className="qb-budget">
         <figcaption>Investissement initial · {euros.format(initial)} HT</figcaption>
@@ -342,13 +341,13 @@ export default [
 export const notes = [
   `0:00–0:30 · « À Oyonnax, le matin de la bascule, vos équipes doivent pouvoir lancer les ordres de fabrication et compter sur leurs stocks. Comment le vérifier avant de changer d’ERP ? » Donner son prénom et présenter brièvement les personnes qui prennent la parole. « Nous représentons Qualbut, éditeur et intégrateur d’ERP. »`,
   `0:30–1:15 · « Nous vous avons déjà montré le circuit d’achat. Aujourd’hui, nous voulons le replacer dans le projet d’Oyonnax. Le nouveau produit impose de faire évoluer l’outil de gestion pendant que le site continue de produire. Quel flux vous donne aujourd’hui le moins de marge de manœuvre ? » Reformuler en une phrase. Oyonnax peut ensuite servir de référence pour une éventuelle extension.`,
-  `1:15–2:00 · Pour vos opérations, rejouons le flux de la commande à la production. Pour l’équipe projet, rapprochons les tests du cahier des charges. Pour la DSI, vérifions les données reprises. Pour les achats, comparons les offres au même périmètre. « Ces critères couvrent-ils votre décision ? »`,
+  `1:15–2:00 · « Pour Oyonnax, nous proposons de tester un flux du nouveau produit, de relier les essais au cahier des charges et de vérifier la reprise avant la mise en service. Nous chiffrons aussi la première année sur ce même périmètre. Par quel point souhaitez-vous commencer la validation ? »`,
   `2:00–3:05 · Trois appuis sur → : chaque risque, puis sa preuve. Un stock mal repris peut déclencher ou retarder l’achat de matière. Nous proposons un rapprochement des stocks, commandes ouvertes et soldes. Répétons la mise en service et le scénario de retour arrière. Chaque demande hors périmètre est chiffrée avant arbitrage. Passer la parole pour illustrer l’offre.`,
   `3:05–4:00 · Le socle relie les six métiers. Le périmètre prévoit deux serveurs et un site. Les briques Oracle, UNIX, décisionnel et ordonnancement complètent l’offre. Qualbut pilote l’intégration et organise avec vos équipes les tests de bout en bout.`,
   `4:00–5:00 · Trois appuis sur →. Partir d’un besoin de matière en atelier. Révéler le contrôle budgétaire selon les règles de Techniplasti, puis la commande, puis le stock mis à jour à réception. « Quel seuil ou cas de dépassement voulez-vous tester ? »`,
   `5:00–5:50 · Demander à la DSI de choisir les données critiques et les seuils d’écart. Former les référents pendant le paramétrage. Les métiers et la DSI donnent le feu vert après la recette. Qualbut assiste le démarrage et prend en charge les trois premiers mois de maintenance après installation.`,
   `5:50–6:45 · Huit mois est notre cible indicative, à compter de la commande. Le cadrage fixe les critères de recette. Proposer de choisir ensemble la fenêtre de répétition et la fenêtre de bascule. Passer la parole pour présenter l’investissement.`,
-  `6:45–7:50 · Présenter l’estimation HT à périmètre constant. Première année après l’installation : investissement et neuf mois de maintenance. Puis deux années pleines de maintenance dans l’estimation à 36 mois, à 28 840 € HT par an. Confirmer les coûts internes et les récurrents partenaires avant de comparer le coût complet.`,
+  `6:45–7:50 · Présenter l’estimation HT pour le site d’Oyonnax. Les douze premiers mois après l’installation comprennent l’investissement initial et neuf mois de maintenance, après les trois mois pris en charge. La barre montre la répartition de l’investissement. Confirmer les coûts internes et les récurrents partenaires avant de comparer le coût complet.`,
   `7:50–8:40 · Demander à Techniplasti de faire jouer le même cas à chaque offre. Qualbut propose de montrer la trace d’une validation achat, de faire vérifier les écarts de migration et de faire reprendre une règle de processus à un référent. L’éditeur pilote l’intégration et le transfert de compétences.`,
   `8:40–9:25 · Qualbut est un éditeur français indépendant avec une présence en France. Proposer un échange avec une référence industrielle comparable, sous réserve de son accord. Pour une extension, définir les moyens par site après validation d’Oyonnax.`,
   `9:25–10:00 · Proposer que l’équipe projet choisisse le cas, que la DSI propose le jeu d’essai et que les achats précisent les postes de coût attendus. « Nous vous laisserons un récapitulatif de l’offre et l’ordre du jour proposé pour l’atelier. Sur quelle date pouvons-nous nous engager, et avec quels référents ? » Laisser le comité répondre. Consigner ce qui a été convenu.`,

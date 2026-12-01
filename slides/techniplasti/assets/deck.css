@@ -140,7 +140,6 @@
 .qb-timeline section:nth-child(3) i { opacity: .83; }
 .qb-timeline span { font-size: 30px; color: var(--muted); }
 
-.qb-price { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
 .qb-price section { display: grid; gap: 6px; border-top: 3px solid var(--osd-accent, #00675a); padding-top: 22px; }
 .qb-price strong { font-size: 105px; line-height: 1.03; }
 .qb-price section span:last-child { color: var(--muted); font-size: 28px; }
@@ -271,7 +270,6 @@
 .qb-timeline + .qb-caption { --cap: 1700ms; }
 
 /* 9 · Budget : montants qui défilent, barre construite poste par poste */
-.qb-price section:nth-child(2) { --d: 240ms; }
 .qb-budget-chart i { transform-origin: left; }
 .qb-live .qb-budget figcaption { animation: qb-fade 500ms ease-out 450ms both; }
 .qb-live .qb-budget-chart i { animation: qb-grow-x 450ms var(--ease) var(--d) both; }

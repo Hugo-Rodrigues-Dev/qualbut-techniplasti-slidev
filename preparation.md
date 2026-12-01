@@ -17,7 +17,7 @@ Les notes Open Slide donnent une intention et un temps cible par diapositive. Tr
 - **Support et salle.** Préparer le navigateur, le projecteur et le mode présentateur. Confirmer l’horaire, la salle et le contact sur place avec votre groupe.
 - **Ouverture.** Demander comment vérifier que les équipes pourront produire le matin de la bascule. Présenter en une phrase les personnes qui prennent la parole et le rôle de Qualbut.
 - **Historique.** Rappeler la démonstration du circuit d’achat. Reformuler l’enjeu du nouveau produit à Oyonnax et demander quel flux mérite la priorité.
-- **Offre.** Faire confirmer les attentes, puis les relier aux contrôles proposés. Rejouer le circuit d’achat et la reprise sur un cas métier. Présenter le délai indicatif, l’investissement et les références.
+- **Offre.** Présenter les propositions pour le site d’Oyonnax et demander au comité quels points il veut valider en priorité. Rejouer le circuit d’achat et la reprise sur un cas métier. Présenter le délai indicatif, l’investissement et les références.
 - **Trace à laisser.** Un récapitulatif de l’offre et l’ordre du jour de l’atelier. Y noter les critères à tester, les personnes pressenties et la date convenue.
 - **Dernière question.** « Sur quelle date pouvons-nous nous engager pour l’atelier à Oyonnax, et avec quels référents ? »
 
@@ -36,7 +36,7 @@ Les notes Open Slide donnent une intention et un temps cible par diapositive. Tr
 | --- | --- |
 | « SAP couvre déjà tout ou presque. » | « SAP et CAP disposent d’une couverture étendue et de ressources nationales. Comparons la charge de paramétrage et les critères de recette sur votre flux réel. » |
 | « L’intégrateur Dynamics connaît déjà la plasturgie. » | « C’est un atout métier. Demandons à chaque offre de reprendre le même jeu de données et de préciser ce qui relève du socle, des extensions et de l’intégrateur. » |
-| « Sage intervient directement et son prix d’entrée est attractif. » | « Comparons l’investissement, les interfaces et le coût sur trois ans au même périmètre. Rejouons une demande d’achat avec vos règles d’approbation chez chacun. » |
+| « Sage intervient directement et son prix d’entrée est attractif. » | « Comparons l’investissement, les interfaces et le coût de la première année au même périmètre. Rejouons une demande d’achat avec vos règles d’approbation chez chacun. » |
 | « Qualbut peut-il nous suivre en France ? » | « Nous avons notre siège à Lyon et quatre agences. Après la recette d’Oyonnax, nous proposerons un plan de capacité par site et un échange avec une référence industrielle comparable, sous réserve de son accord. » |
 | « Pouvez-vous garantir la continuité ? » | « Nous proposons de tester la reprise et de répéter la bascule avec votre DSI. Fixons ensemble la fenêtre d’arrêt, les critères d’autorisation et les conditions de retour arrière. » |
 
@@ -56,11 +56,10 @@ L’estimation utilise les prix de modules indiqués pour 50 utilisateurs sur la
 | Maintenance annuelle | 10 % × 288 400 | 28 840 € |
 | Maintenance initiale | 28 840 × 9/12, après les trois mois de garantie | 21 630 € |
 | Première année suivant l’installation | 819 900 + 21 630 | 841 530 € |
-| Trois ans suivant l’installation | 841 530 + 2 × 28 840 | 899 210 € |
 
 Pour la marge brute prévisionnelle interne, appliquer 50 % aux licences Qualbut, 10 % aux logiciels partenaires, 8 % au matériel et 20 % aux prestations et à la maintenance. Cela donne **229 526 €**, soit **27,3 %** des 841 530 €. Le coût interne de cette simulation s’élève à 612 004 €. Une remise globale de 1 % sur le montant de la première année réduit la marge brute de 8 415,30 € si les coûts restent fixes. La latitude commerciale dépend du taux plancher retenu par l’équipe.
 
-Avec des tarifs déjà établis pour 150 utilisateurs, le scénario alternatif donne 103 000 € pour les licences Qualbut, 634 500 € d’investissement initial, 10 300 € de maintenance annuelle, 642 225 € sur la première année et 662 825 € sur trois ans. Le périmètre reste identique.
+Avec des tarifs déjà établis pour 150 utilisateurs, le scénario alternatif donne 103 000 € pour les licences Qualbut, 634 500 € d’investissement initial, 10 300 € de maintenance annuelle et 642 225 € sur la première année. Le périmètre reste identique.
 
 ## Dossier de référence
 
