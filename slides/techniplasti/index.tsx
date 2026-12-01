@@ -169,7 +169,7 @@ const Cover: Page = () => (
       <div>
         <p className="qb-label">Proposition pour Techniplasti</p>
         <h1>Votre nouvel ERP<br />à Oyonnax</h1>
-        <p className="qb-cover-lead">Produire dès le premier jour, et vous suivre partout en France.</p>
+        <p className="qb-cover-lead">Une solution qui grandit avec vous</p>
       </div>
     </div>
   </main>
