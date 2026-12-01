@@ -1,0 +1,114 @@
+:root {
+  --paper: #f5f4ed;
+  --ink: #12282e;
+  --muted: #435b60;
+  --teal: #00645b;
+  --rule: #aabbb4;
+  --mint: #a5e8cb;
+  --night: #10272e;
+}
+
+.slidev-layout {
+  box-sizing: border-box;
+  padding: 48px 66px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 23px/1.35 Arial, sans-serif;
+}
+
+.slidev-layout h1 {
+  font-size: 47px;
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  font-weight: 750;
+  margin: 0 0 35px;
+  color: inherit;
+}
+
+.slidev-layout h2 {
+  font-size: 25px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  margin: 0 0 11px;
+  color: inherit;
+}
+
+.slidev-layout p { margin: 0 0 13px; line-height: inherit; }
+.slidev-layout h1 + p { opacity: 1; }
+.slidev-layout .eyebrow {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 700;
+  color: var(--teal);
+  margin-bottom: 16px;
+}
+
+.split, .two, .three, .flow { display: grid; align-items: start; gap: 30px; }
+.split { grid-template-columns: 1.1fr 1fr; }
+.two { grid-template-columns: 1fr 1fr; gap: 50px; }
+.three { grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.flow { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.stack { display: grid; gap: 18px; }
+.stack section, .three section, .service section, .product > section, .flow section {
+  border-top: 2px solid var(--rule);
+  padding-top: 15px;
+}
+.context { gap: 64px; }
+.lead { font-size: 30px; line-height: 1.28; letter-spacing: -.025em; }
+.lead p:first-child { font-weight: 700; }
+.lead p + p { margin-top: 18px; color: var(--muted); }
+.proof { border-left: 3px solid var(--teal); padding-left: 12px; color: var(--teal); }
+.product dl { margin: 0; }
+.product dt { font-weight: 700; }
+.product dd { margin: 0 0 13px; color: var(--muted); }
+.product .panel { padding: 18px 22px 10px; background: #e0eee6; border-color: var(--teal); }
+.flow section { border-color: var(--teal); }
+.flow span { display: block; color: var(--teal); font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+.flow p { font-size: 21px; }
+.slidev-layout .keyline {
+  margin-top: 24px;
+  padding: 15px 18px;
+  background: #e0eee6;
+  color: #17473f;
+  font-size: 21px;
+}
+.service ol { margin: 0; padding-left: 1.2em; }
+.service li { padding-left: 4px; margin-bottom: 8px; line-height: 1.3; }
+.slidev-layout table { width: 100%; margin: 0; font-size: 21px; line-height: 1.28; }
+.slidev-layout th, .slidev-layout td { padding: 12px 12px; border-bottom: 1px solid var(--rule); }
+.slidev-layout th { font-weight: 700; background: #e0eee6; color: var(--ink); }
+.slidev-layout td:first-child { font-weight: 700; width: 20%; }
+.investment { grid-template-columns: 1.55fr 1fr; gap: 35px; }
+.investment td:first-child { width: auto; font-weight: 400; }
+.investment th, .investment td { font-size: 19px; padding: 8px 11px; }
+.totals section { border-top: 2px solid var(--teal); padding: 10px 0; }
+.totals strong { color: var(--teal); font-size: 38px; letter-spacing: -.045em; }
+.totals p { font-size: 20px; }
+.slidev-layout .fineprint { font-size: 16px; color: var(--muted); margin: 21px 0 0; }
+.evidence { gap: 11px; }
+.evidence section { display: grid; grid-template-columns: minmax(270px, .75fr) 1.25fr; gap: 23px; }
+.metrics { margin-bottom: 31px; }
+.metrics section { display: grid; gap: 2px; }
+.metrics strong { color: var(--teal); font-size: 69px; line-height: 1; letter-spacing: -.06em; }
+.metrics span { font-size: 21px; }
+.credibility { gap: 0; max-width: 880px; }
+
+.slidev-layout.cover, .slidev-layout.closing {
+  background: var(--night);
+  color: white;
+}
+.cover-copy { position: relative; z-index: 1; width: 49%; padding-top: 15px; }
+.brand { font-size: 22px; font-weight: 750; letter-spacing: .15em; margin-bottom: 72px; }
+.slidev-layout.cover .eyebrow, .slidev-layout.closing .eyebrow { color: var(--mint); }
+.slidev-layout.cover h1 { font-size: 66px; margin-bottom: 24px; }
+.slidev-layout .cover-sub { max-width: 420px; color: #e1efed; font-size: 25px; }
+.slidev-layout .project-name { font-size: 17px; margin-top: 42px; color: #bad1d0; }
+.cover-image { position: absolute; inset: 0 0 0 auto; width: 48%; height: 100%; object-fit: cover; object-position: center; }
+.image-credit { position: absolute; right: 12px; bottom: 10px; padding: 2px 6px; background: var(--night); color: white; font-size: 13px; }
+.closing-lead { color: #e1efed; max-width: 800px; }
+.decisions { margin-top: 34px; }
+.decisions section { border-color: #638f84; }
+.decisions p { color: #e1efed; font-size: 21px; }
+.slidev-layout .ask { color: var(--mint); font-weight: 700; font-size: 26px; margin-top: 34px; }
