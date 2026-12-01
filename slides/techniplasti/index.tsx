@@ -192,16 +192,16 @@ function Pillar({ label, title, detail, accent = false }: { label: string; title
 const Stakes: Page = () => (
   <Frame chapter={1} opens title="Trois enjeux guident notre proposition">
     <div className="qb-gate">
-      <Pillar label="Produire" title="Lancer le nouveau produit" detail="Avec un système qui suit enfin vos contraintes" />
+      <Pillar label="Produire" title="Lancer le nouveau produit" detail="Avec un système qui suit vos contraintes" />
       <Pillar label="Sécuriser" title="Ne jamais arrêter le site" detail="Une bascule sans panne ni perte de données" />
       <Pillar label="Grandir" title="Préparer la croissance" detail="Une solution qui vous suit partout en France" accent />
     </div>
-    <p className="qb-caption">Chaque élément de notre offre se rattache à l’un de ces trois enjeux.</p>
+    <p className="qb-caption">{''}<br />{''}</p>
   </Frame>
 );
 
 const RiskGain: Page = () => (
-  <Frame chapter={1} title="Ce que ce choix d’ERP engage">
+  <Frame chapter={1} title="Ce qu'un choix d’ERP engage">
     <div className="qb-balance">
       <section>
         <span className="qb-label">Ce que vous risquez</span>
@@ -240,10 +240,10 @@ function Expectation({ role, title, detail }: { role: string; title: string; det
 const Expectations: Page = () => (
   <Frame chapter={2} opens title="Ce que nous avons compris de vos attentes">
     <div className="qb-quadrants">
-      <Expectation role="Direction des opérations" title="De la souplesse, partout" detail="Un partenaire capable de vous accompagner en France" />
-      <Expectation role="Pilotage du projet" title="Le cahier des charges couvert" detail="Fonctionnel et technique, avec un coût total maîtrisé" />
-      <Expectation role="Systèmes d’information" title="Une reprise sans surprise" detail="Et aucune panne qui stoppe la production" />
-      <Expectation role="Achats" title="Un coût complet maîtrisé" detail="Licences, exploitation, et des budgets sécurisés" />
+      <Expectation role="" title="De la souplesse, partout" detail="Un partenaire capable de vous accompagner en France" />
+      <Expectation role="" title="Le cahier des charges couvert" detail="Fonctionnel et technique, avec un coût total maîtrisé" />
+      <Expectation role="" title="Une reprise sans surprise" detail="Et aucune panne qui stoppe la production" />
+      <Expectation role="" title="Un coût complet maîtrisé" detail="Licences, exploitation, et des budgets sécurisés" />
     </div>
     <p className="qb-caption">Avons-nous oublié une attente importante pour vous ?</p>
   </Frame>
@@ -270,7 +270,7 @@ const Analysis: Page = () => (
     <div className="qb-checks">
       <CheckRow risk="Reprise des données" proof="Préparée dès le cadrage" />
       <CheckRow risk="Continuité du site" proof="Bascule répétée à blanc" />
-      <CheckRow risk="Coût complet" proof="Paramétrage court, TCO bas" />
+      <CheckRow risk="Coût complet" proof="Paramétrage court, TCO dans votre budget" />
       <CheckRow risk="Croissance future" proof="Un socle duplicable" />
     </div>
   </Frame>
@@ -292,7 +292,7 @@ const Product: Page = () => (
 );
 
 const Purchase: Page = () => (
-  <Frame chapter={4} label="Notre solution · Produit" title="Un circuit d’achat cadré par votre budget">
+  <Frame chapter={4} label="Notre solution · Produit" title="Un workflow d’achat">
     <Steps>
       <div className="qb-purchase-origin">
         <span className="qb-label">Atelier</span>
@@ -314,7 +314,7 @@ const Service: Page = () => (
       <Pillar label="Architecture" title="Ingénieur système" detail="Serveurs, sécurité et reprise des données" />
       <Pillar label="Métiers" title="Chef de projet fonctionnel" detail="Vos processus modélisés dans l’ERP" accent />
     </div>
-    <p className="qb-caption">75 jours de transfert de compétences pour rendre vos référents autonomes.</p>
+    <p className="qb-caption" style={{ fontSize: '44px' }}>75 jours de transfert de compétences pour rendre vos référents autonomes.</p>
   </Frame>
 );
 
@@ -359,7 +359,6 @@ const Budget: Page = () => {
     <Frame chapter={4} label="Notre solution · Investissement" title="L’investissement pour Oyonnax">
       <div className="qb-price">
         <section><span className="qb-label">Première année</span><strong><Count to={firstYear} format={euros.format} delay={200} /></strong><span>HT, investissement et maintenance inclus</span></section>
-        <section style={{ translate: '-265.77px -324.15px' }}><span className="qb-label">Les années suivantes</span><strong><Count to={investment.annualMaintenance} format={euros.format} delay={340} /></strong><span>HT par an de maintenance</span></section>
       </div>
       <figure className="qb-budget">
         <figcaption>Investissement initial · {euros.format(initial)} HT</figcaption>
@@ -424,7 +423,7 @@ const Close: Page = () => (
       <div className="qb-duration"><strong><Count to={90} delay={150} duration={1000} /></strong><span>minutes à Oyonnax</span></div>
       <div className="qb-close-topics"><span>Votre circuit d’achat, en démonstration</span><span>Un test de reprise sur vos données</span><span>L’échange avec un client de référence</span></div>
     </div>
-    <p className="qb-caption">Quelle date retenir, et quels référents mobiliser&nbsp;?</p>
+    <p className="qb-caption">Quelle date retenir et quels référents mobiliser ?</p>
   </Frame>
 );
 
