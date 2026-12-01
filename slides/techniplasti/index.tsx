@@ -168,7 +168,6 @@ const Cover: Page = () => (
         <p className="qb-cover-lead">Le jour de la bascule, l’atelier doit pouvoir produire.</p>
       </div>
     </div>
-    <span className="qb-image-caption">Illustration</span>
   </main>
 );
 
